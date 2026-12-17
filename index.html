@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#e4e7ec;--brand:#1f6f5c;--ok:#1f8a4c;--no:#c4372b;--abs:#7a8699}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+header{text-align:center;padding:12px 0 8px}
+.tag{display:inline-block;background:var(--brand);color:#fff;font-size:13px;padding:2px 12px;border-radius:99px}
+h1{font-size:24px;margin:10px 0 4px;line-height:1.35}
+h2{font-size:19px;margin:0 0 10px}
+header p{margin:0;color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.motion{border-left:4px solid var(--brand);padding:10px 14px;background:var(--bg);border-radius:8px;margin:0 0 16px}
+.motion b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.l{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:2px solid var(--brand);outline-offset:1px}
+.combo{position:relative}
+.list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:240px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.list li{padding:9px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;font-size:16px}
+.list li:hover,.list li.on{background:#e8f3ef}
+.list li small{color:var(--mute)}
+.list li.dis{color:var(--mute);cursor:not-allowed}
+.list li.dis:hover{background:none}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:18px;font-weight:500}
+.opt input{width:20px;height:20px;accent-color:var(--brand)}
+.opt:has(input:checked){border-color:var(--brand);background:#e8f3ef}
+.btn{width:100%;margin-top:18px;font:inherit;font-size:18px;font-weight:600;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.5}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.err{background:#fff4e0;border:1px solid #e6b655;border-radius:10px;padding:10px 12px;margin-top:12px}
+.hide{display:none!important}
+.done{text-align:center}.big{font-size:48px}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.bar{margin:8px 0}.bar .t{display:flex;justify-content:space-between}
+.bar .tr{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.bar .f{height:100%}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th{color:var(--mute);font-weight:500}th,td{text-align:right;padding:5px 2px}th:first-child,td:first-child{text-align:left}
+tr+tr td{border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto;margin-top:10px}
+.chip{background:#e8f3ef;border:1px solid #bfe0d5;color:#14513f;border-radius:8px;padding:2px 10px;font-size:14px}
+.chip b{font-weight:600;margin-right:4px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">หมู่บ้านเฟิร์สโฮม</span>
+    <h1>โหวตคณะกรรมการหมู่บ้าน<br>ปี 2027-2028</h1>
+    <p>สำหรับลูกบ้านทาวน์เฮ้า · ใช้เลขที่บ้านเป็นตัวแทนสิทธิ์โหวต</p>
+  </header>
+
+  <section id="voteCard" class="card">
+    <div class="motion"><b>มติที่เสนอ</b>ให้ประธานและกรรมการชุดเก่า รับหน้าที่ต่อไปในปี 2027-2028</div>
+    <form id="form" autocomplete="off">
+      <label class="l" for="house">เลขที่บ้าน</label>
+      <div class="combo">
+        <input id="house" type="text" inputmode="text" placeholder="พิมพ์ตัวเลขบางส่วน เช่น 483 แล้วเลือกจากรายการ" disabled>
+        <ul id="list" class="list hide"></ul>
+      </div>
+      <label class="l" for="name">ชื่อผู้โหวตประจำบ้าน</label>
+      <input id="name" type="text" maxlength="80" placeholder="ชื่อ-นามสกุล">
+      <label class="l">ความเห็นของคุณ</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="choice" value="accept"> 1. ยอมรับ</label>
+        <label class="opt"><input type="radio" name="choice" value="reject"> 2. ไม่ยอมรับ</label>
+        <label class="opt"><input type="radio" name="choice" value="abstain"> 3. ไม่แสดงความคิดเห็น</label>
+      </div>
+      <div id="err" class="err hide"></div>
+      <button id="next" class="btn" type="submit" disabled>กำลังโหลดรายชื่อบ้าน...</button>
+      <p class="note">1 เลขที่บ้านโหวตได้ 1 ครั้ง · นับเฉพาะทาวน์เฮ้า (ไม่รวมอาคารพาณิชย์) · ส่งแล้วแก้ไขเองไม่ได้ · ชื่อผู้โหวตเห็นเฉพาะผู้ดูแล ไม่แสดงต่อสาธารณะ</p>
+    </form>
+    <div id="confirm" class="hide">
+      <p style="margin-top:0">กรุณายืนยันข้อมูลก่อนส่ง</p>
+      <p>บ้านเลขที่ <span class="pill" id="cHouse"></span></p>
+      <p>ผู้โหวต <span class="pill" id="cName"></span></p>
+      <p>ความเห็น <span class="pill" id="cChoice"></span></p>
+      <div id="err2" class="err hide"></div>
+      <button id="ok" class="btn">ยืนยัน ส่งโหวต</button>
+      <button id="back" class="btn ghost">กลับไปแก้ไข</button>
+    </div>
+  </section>
+
+  <section id="doneCard" class="card done hide">
+    <div class="big">✅</div>
+    <h2>บันทึกโหวตเรียบร้อย</h2>
+    <p>บ้านเลขที่ <span class="pill" id="dHouse"></span> ขอบคุณที่ร่วมโหวตครับ</p>
+  </section>
+
+  <section class="card" id="summary">
+    <div class="top"><h2>สรุปผลโหวต</h2><button class="link" id="refresh">รีเฟรช</button></div>
+    <div id="sumBody">กำลังโหลด...</div>
+  </section>
+
+  <section class="card" id="votedCard">
+    <div class="top"><h2>บ้านที่โหวตแล้ว <span id="votedN" style="color:var(--mute);font-weight:400"></span></h2></div>
+    <input id="vfilter" type="text" placeholder="ค้นหาเลขที่บ้าน เช่น 483">
+    <div id="chips" class="chips"></div>
+    <p class="note">แสดงเฉพาะเลขที่บ้านที่โหวตแล้ว ไม่แสดงว่าโหวตอะไร</p>
+  </section>
+</div>
+<script>
+// วาง URL ของ Apps Script Web app (ลงท้าย /exec) ระหว่างเครื่องหมายคำพูด
+const API='https://script.google.com/macros/s/AKfycbzzA9ETcIRyYFD2sE0gsK_5Q7iaJzjLQQPCUD71pIaqArPuLyDbRiOUdGXUeIvn4j-qcA/exec';
+async function apiGet(action){const r=await fetch(API+'?action='+action);if(!r.ok)throw new Error('http');return r.json()}
+async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http');return r.json()}
+const LABEL={accept:'ยอมรับ',reject:'ไม่ยอมรับ',abstain:'ไม่แสดงความคิดเห็น'};
+const $=i=>document.getElementById(i);
+const TH='๐๑๒๓๔๕๖๗๘๙';
+const norm=s=>s.replace(/[๐-๙]/g,c=>TH.indexOf(c)).replace(/\s+/g,'');
+let houses=[],zoneOf={},totals={A:0,B:0,C:0,D:0},voted=new Set(),results=null,picked=null,pending=null,active=-1,matches=[];
+function show(id,m){const e=$(id);e.textContent=m;e.classList.toggle('hide',!m)}
+function mk(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+
+/* ---------- เลือกเลขที่บ้าน (พิมพ์ตัวเลขบางส่วนเพื่อกรอง) ---------- */
+function renderList(){
+  const q=norm($('house').value);
+  const ul=$('list');ul.textContent='';
+  if(!q){ul.classList.add('hide');return}
+  matches=houses.filter(h=>h[1].includes(q)).slice(0,60);
+  active=-1;
+  if(!matches.length){const li=mk('li','ไม่พบเลขที่บ้านนี้','dis');ul.appendChild(li)}
+  matches.forEach((h,i)=>{
+    const done=voted.has(h[1]);
+    const li=mk('li',null,done?'dis':'');
+    li.appendChild(mk('span',h[1]));
+    li.appendChild(mk('small',done?'โหวตแล้ว':'โซน '+h[0]));
+    if(!done)li.addEventListener('mousedown',e=>{e.preventDefault();pick(h)});
+    ul.appendChild(li);
+  });
+  ul.classList.remove('hide');
+}
+function pick(h){picked=h;$('house').value=h[1];$('list').classList.add('hide')}
+$('house').addEventListener('input',()=>{picked=null;renderList()});
+$('house').addEventListener('focus',renderList);
+$('house').addEventListener('blur',()=>setTimeout(()=>$('list').classList.add('hide'),150));
+$('house').addEventListener('keydown',e=>{
+  const lis=[...$('list').querySelectorAll('li:not(.dis)')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();if(!lis.length)return;
+    active=(active+(e.key==='ArrowDown'?1:-1)+lis.length)%lis.length;
+    lis.forEach((l,i)=>l.classList.toggle('on',i===active));lis[active].scrollIntoView({block:'nearest'});
+  }else if(e.key==='Enter'&&active>=0){
+    e.preventDefault();const avail=matches.filter(h=>!voted.has(h[1]));pick(avail[active]);
+  }
+});
+
+/* ---------- ส่งโหวต ---------- */
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();show('err','');
+  if(!picked){const v=norm($('house').value);picked=houses.find(h=>h[1]===v)||null}
+  if(!picked)return show('err','กรุณาเลือกเลขที่บ้านจากรายการ (พิมพ์ตัวเลขบางส่วนแล้วเลือก)');
+  if(voted.has(picked[1]))return show('err','บ้านเลขที่นี้โหวตไปแล้ว');
+  const name=$('name').value.trim().replace(/\s+/g,' ');
+  if(name.length<2)return show('err','กรุณากรอกชื่อผู้โหวตประจำบ้าน');
+  const ch=document.querySelector('input[name=choice]:checked');
+  if(!ch)return show('err','กรุณาเลือกความเห็น 1 ข้อ');
+  pending={house:picked[1],zone:picked[0],name,choice:ch.value};
+  $('cHouse').textContent=pending.house+' (โซน '+pending.zone+')';
+  $('cName').textContent=name;$('cChoice').textContent=LABEL[ch.value];
+  show('err2','');
+  $('form').classList.add('hide');$('confirm').classList.remove('hide');
+});
+$('back').addEventListener('click',()=>{$('confirm').classList.add('hide');$('form').classList.remove('hide')});
+$('ok').addEventListener('click',()=>{
+  if(!pending)return;
+  const b=$('ok');b.disabled=true;show('err2','');
+  apiPost({house:pending.house,name:pending.name,choice:pending.choice})
+    .then(r=>{
+      b.disabled=false;
+      if(r.ok){
+        setResults(r.results);
+        $('voteCard').classList.add('hide');
+        $('dHouse').textContent=pending.house;
+        $('doneCard').classList.remove('hide');
+      }else{
+        $('confirm').classList.add('hide');$('form').classList.remove('hide');show('err',r.msg);
+        loadResults();
+      }
+    })
+    .catch(()=>{b.disabled=false;show('err2','ส่งโหวตไม่สำเร็จ กรุณาลองใหม่อีกครั้ง')});
+});
+
+/* ---------- สรุปผล + บ้านที่โหวตแล้ว (ทุกคนดูได้) ---------- */
+function setResults(r){results=r;voted=new Set(r.voted.map(v=>v[1]));renderSummary();renderChips()}
+function renderSummary(){
+  const r=results,n=r.voted.length,TOT=houses.length;
+  const pc=x=>n?Math.round(x*1000/n)/10:0;
+  const b=$('sumBody');b.textContent='';
+  b.appendChild(mk('p','โหวตแล้ว '+n+' / '+TOT+' หลัง ('+(Math.round(n*1000/TOT)/10)+'%)'));
+  [['accept','var(--ok)'],['reject','var(--no)'],['abstain','var(--abs)']].forEach(([k,c])=>{
+    const w=mk('div',null,'bar'),t=mk('div',null,'t');
+    t.appendChild(mk('span',LABEL[k]));t.appendChild(mk('b',r.counts[k]+' ('+pc(r.counts[k])+'%)'));
+    const tr=mk('div',null,'tr'),f=mk('div',null,'f');f.style.width=pc(r.counts[k])+'%';f.style.background=c;tr.appendChild(f);
+    w.appendChild(t);w.appendChild(tr);b.appendChild(w);
+  });
+  const tb=mk('table'),hr=mk('tr');
+  ['โซน','ยอมรับ','ไม่ยอมรับ','ไม่แสดงฯ','โหวต/ทั้งหมด'].forEach(x=>hr.appendChild(mk('th',x)));tb.appendChild(hr);
+  ['A','B','C','D'].forEach(z=>{
+    const q=r.zones[z],tr=mk('tr');
+    [z,q.accept,q.reject,q.abstain,(q.accept+q.reject+q.abstain)+'/'+totals[z]].forEach(x=>tr.appendChild(mk('td',x)));tb.appendChild(tr);
+  });
+  b.appendChild(tb);
+}
+function renderChips(){
+  const f=norm($('vfilter').value);
+  const list=results.voted.slice().sort((a,b)=>a[0]===b[0]?a[1].localeCompare(b[1],'en',{numeric:true}):a[0]<b[0]?-1:1).filter(v=>!f||v[1].includes(f));
+  $('votedN').textContent='('+results.voted.length+' หลัง)';
+  const c=$('chips');c.textContent='';
+  if(!list.length)c.appendChild(mk('span',results.voted.length?'ไม่พบเลขที่บ้านนี้':'ยังไม่มีบ้านที่โหวต','note'));
+  list.forEach(v=>{const s=mk('span',null,'chip');s.appendChild(mk('b',v[0]));s.appendChild(document.createTextNode(v[1]));c.appendChild(s)});
+}
+$('vfilter').addEventListener('input',()=>results&&renderChips());
+function loadResults(){apiGet('results').then(setResults).catch(()=>{})}
+$('refresh').addEventListener('click',loadResults);
+
+apiGet('init').then(d=>{
+  houses=d.houses;totals=d.totals;houses.forEach(h=>zoneOf[h[1]]=h[0]);
+  $('house').disabled=false;$('next').disabled=false;$('next').textContent='ตรวจสอบและส่งโหวต';
+  setResults(d.results);
+}).catch(()=>{$('next').textContent='โหลดไม่สำเร็จ กรุณารีเฟรชหน้า'});
+</script>
+</body>
+</html>

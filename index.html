@@ -4,50 +4,70 @@
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#e4e7ec;--brand:#1f6f5c;--ok:#1f8a4c;--no:#c4372b;--abs:#7a8699}
+:root{--ink:#22303c;--mute:#6b7a89;--line:#dce7e2;--brand:#1c8c73;--brand2:#2fb28f;--accent:#f4a950;--soft:#f1f7f4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.6}
-.wrap{max-width:640px;margin:0 auto;padding:20px 16px 56px}
-header{text-align:center;padding:12px 0 8px}
-.tag{display:inline-block;background:var(--brand);color:#fff;font-size:13px;padding:2px 12px;border-radius:99px}
-h1{font-size:24px;margin:10px 0 4px;line-height:1.35}
+body{margin:0;color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;line-height:1.6;min-height:100vh;background:linear-gradient(180deg,#e3f3ec 0,#eef0fb 55%,#f8f1f6 100%) fixed}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 56px}
+header{text-align:center;padding:26px 18px 22px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#1c8c73 0,#2a9d8f 45%,#3f7fd6 100%);box-shadow:0 10px 28px rgba(28,140,115,.28)}
+.tag{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:13px;padding:2px 14px;border-radius:99px}
+h1{font-size:25px;margin:10px 0 4px;line-height:1.35}
 h2{font-size:19px;margin:0 0 10px}
-header p{margin:0;color:var(--mute);font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
-.motion{border-left:4px solid var(--brand);padding:10px 14px;background:var(--bg);border-radius:8px;margin:0 0 16px}
-.motion b{display:block;font-size:13px;color:var(--mute);font-weight:500}
-.l{display:block;font-weight:600;margin:14px 0 6px}
-input[type=text]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input[type=text]:focus{outline:2px solid var(--brand);outline-offset:1px}
+header p{margin:0;opacity:.9;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 6px 20px rgba(28,140,115,.08)}
+.motion{border-left:5px solid var(--accent);padding:10px 14px;background:#fff7e8;border-radius:10px;margin:0 0 16px;font-weight:500}
+.motion b{display:block;font-size:13px;color:#a8741f;font-weight:600}
+.l{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],input[type=password]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfc;color:var(--ink)}
+input[type=text]:focus,input[type=password]:focus{outline:3px solid rgba(47,178,143,.3);border-color:var(--brand2)}
 .combo{position:relative}
-.list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:240px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:240px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.14)}
 .list li{padding:9px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;font-size:16px}
-.list li:hover,.list li.on{background:#e8f3ef}
+.list li:hover,.list li.on{background:#e2f4ee}
 .list li small{color:var(--mute)}
 .list li.dis{color:var(--mute);cursor:not-allowed}
 .list li.dis:hover{background:none}
 .opts{display:grid;gap:10px;margin-top:6px}
-.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:18px;font-weight:500}
-.opt input{width:20px;height:20px;accent-color:var(--brand)}
-.opt:has(input:checked){border-color:var(--brand);background:#e8f3ef}
-.btn{width:100%;margin-top:18px;font:inherit;font-size:18px;font-weight:600;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;cursor:pointer}
-.btn:disabled{opacity:.5}
-.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid;border-radius:14px;padding:14px 16px;cursor:pointer;font-size:18px;font-weight:600;transition:transform .12s,box-shadow .12s}
+.opt input{width:20px;height:20px}
+.opt.a{background:#e4f7ea;border-color:#a6dfba;color:#1d6b3a}.opt.a input{accent-color:#2e9d57}
+.opt.r{background:#fde8e6;border-color:#f5b6ae;color:#9c2f25}.opt.r input{accent-color:#d9483b}
+.opt.b{background:#edeff3;border-color:#ccd3dc;color:#4a5565}.opt.b input{accent-color:#6b7788}
+.opt.a:has(input:checked){border-color:#2e9d57;box-shadow:0 0 0 3px rgba(46,157,87,.22);transform:scale(1.01)}
+.opt.r:has(input:checked){border-color:#d9483b;box-shadow:0 0 0 3px rgba(217,72,59,.2);transform:scale(1.01)}
+.opt.b:has(input:checked){border-color:#6b7788;box-shadow:0 0 0 3px rgba(107,119,136,.22);transform:scale(1.01)}
+.btn{width:100%;margin-top:18px;font:inherit;font-size:18px;font-weight:600;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#1c8c73,#2fb28f);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(28,140,115,.3)}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
-.err{background:#fff4e0;border:1px solid #e6b655;border-radius:10px;padding:10px 12px;margin-top:12px}
+.err{background:#fff1dc;border:1px solid #f0c27a;border-radius:12px;padding:10px 12px;margin-top:12px}
 .hide{display:none!important}
-.done{text-align:center}.big{font-size:48px}
-.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:600}
-.bar{margin:8px 0}.bar .t{display:flex;justify-content:space-between}
-.bar .tr{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.bar .f{height:100%}
+.done{text-align:center}.big{font-size:52px}
+.pill{display:inline-block;padding:2px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:600}
+.pill.a{background:#e4f7ea;border-color:#a6dfba;color:#1d6b3a}.pill.r{background:#fde8e6;border-color:#f5b6ae;color:#9c2f25}.pill.b{background:#edeff3;border-color:#ccd3dc;color:#4a5565}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;margin-bottom:2px}
+.bar .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar .f{height:100%;border-radius:7px}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-th{color:var(--mute);font-weight:500}th,td{text-align:right;padding:5px 2px}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}th,td{text-align:right;padding:6px 2px}th:first-child,td:first-child{text-align:left}
 tr+tr td{border-top:1px solid var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto;margin-top:10px}
-.chip{background:#e8f3ef;border:1px solid #bfe0d5;color:#14513f;border-radius:8px;padding:2px 10px;font-size:14px}
-.chip b{font-weight:600;margin-right:4px;color:var(--mute)}
 .top{display:flex;justify-content:space-between;align-items:center}
-.link{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer}
+.link{background:none;border:0;color:var(--brand);font:inherit;font-weight:500;cursor:pointer}
+.lock{text-align:center;background:var(--soft);border:1.5px dashed #b6d9cd;border-radius:14px;padding:18px 14px}
+.lock .ic{font-size:34px}
+.lock .btn{margin-top:10px}
+.stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 8px}
+.big2{font-size:36px;font-weight:700;color:var(--brand);line-height:1.1}
+.zstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.zs{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:13px;text-align:center}
+.zs b{display:block;font-size:17px;color:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:2px 0 10px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.mtool{display:flex;gap:6px;margin-bottom:8px}
+.zb{font:inherit;font-size:16px;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:0 12px;cursor:pointer;color:var(--ink)}
+#mapWrap{overflow:auto;max-height:85vh;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:pan-x pan-y pinch-zoom}
+#svg{display:block}
+#votedCard{width:min(1100px,calc(100vw - 24px));position:relative;left:50%;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -63,16 +83,16 @@ tr+tr td{border-top:1px solid var(--line)}
     <form id="form" autocomplete="off">
       <label class="l" for="house">เลขที่บ้าน</label>
       <div class="combo">
-        <input id="house" type="text" inputmode="text" placeholder="พิมพ์ตัวเลขบางส่วน เช่น 483 แล้วเลือกจากรายการ" disabled>
+        <input id="house" type="text" inputmode="text" placeholder="พิมพ์เลขที่บ้าน เช่น 483 หรือ 111483 (ไม่ต้องพิมพ์ /)" disabled>
         <ul id="list" class="list hide"></ul>
       </div>
       <label class="l" for="name">ชื่อผู้โหวตประจำบ้าน</label>
       <input id="name" type="text" maxlength="80" placeholder="ชื่อ-นามสกุล">
       <label class="l">ความเห็นของคุณ</label>
       <div class="opts">
-        <label class="opt"><input type="radio" name="choice" value="accept"> 1. ยอมรับ</label>
-        <label class="opt"><input type="radio" name="choice" value="reject"> 2. ไม่ยอมรับ</label>
-        <label class="opt"><input type="radio" name="choice" value="abstain"> 3. ไม่แสดงความคิดเห็น</label>
+        <label class="opt a"><input type="radio" name="choice" value="accept"> ✅ 1. ยอมรับ</label>
+        <label class="opt r"><input type="radio" name="choice" value="reject"> ❌ 2. ไม่ยอมรับ</label>
+        <label class="opt b"><input type="radio" name="choice" value="abstain"> ➖ 3. ไม่แสดงความคิดเห็น</label>
       </div>
       <div id="err" class="err hide"></div>
       <button id="next" class="btn" type="submit" disabled>กำลังโหลดรายชื่อบ้าน...</button>
@@ -96,15 +116,21 @@ tr+tr td{border-top:1px solid var(--line)}
   </section>
 
   <section class="card" id="summary">
-    <div class="top"><h2>สรุปผลโหวต</h2><button class="link" id="refresh">รีเฟรช</button></div>
+    <div class="top"><h2>🔒 สรุปผลโหวต</h2><button class="link" id="refresh">รีเฟรช</button></div>
     <div id="sumBody">กำลังโหลด...</div>
   </section>
 
   <section class="card" id="votedCard">
-    <div class="top"><h2>บ้านที่โหวตแล้ว <span id="votedN" style="color:var(--mute);font-weight:400"></span></h2></div>
-    <input id="vfilter" type="text" placeholder="ค้นหาเลขที่บ้าน เช่น 483">
-    <div id="chips" class="chips"></div>
-    <p class="note">แสดงเฉพาะเลขที่บ้านที่โหวตแล้ว ไม่แสดงว่าโหวตอะไร</p>
+    <h2>🏘️ ผังบ้านที่โหวตแล้ว</h2>
+    <div class="stat"><div class="big2" id="statBig">–</div><div id="statSub" class="note" style="margin:0"></div></div>
+    <div id="zstats" class="zstats"></div>
+    <div class="legend"><span><i class="sw" style="background:#4cae7a"></i> โหวตแล้ว</span><span><i class="sw" style="background:#e5e7eb;border:1px solid #9aa3b2"></i> ยังไม่โหวต (ทาวน์เฮ้า)</span><span><i class="sw" style="background:#fff;border:1.5px solid #2f6fe4"></i> อาคารพาณิชย์ (ไม่นับ)</span></div>
+    <div class="mtool">
+      <input id="vfilter" type="text" placeholder="ค้นหาเลขที่บ้านในผัง เช่น 483 หรือ 111483">
+      <button class="zb" id="zout" aria-label="ซูมออก">−</button><button class="zb" id="zfit">พอดี</button><button class="zb" id="zin" aria-label="ซูมเข้า">+</button>
+    </div>
+    <div id="mapWrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <p class="note">เลื่อนและกดปุ่ม + − เพื่อซูมดูเลขที่บ้าน · แสดงเฉพาะว่าโหวตแล้วหรือยัง ไม่แสดงว่าโหวตอะไร</p>
   </section>
 </div>
 <script>
@@ -115,7 +141,8 @@ async function apiPost(body){const r=await fetch(API,{method:'POST',headers:{'Co
 const LABEL={accept:'ยอมรับ',reject:'ไม่ยอมรับ',abstain:'ไม่แสดงความคิดเห็น'};
 const $=i=>document.getElementById(i);
 const TH='๐๑๒๓๔๕๖๗๘๙';
-const norm=s=>s.replace(/[๐-๙]/g,c=>TH.indexOf(c)).replace(/\s+/g,'');
+const norm=s=>s.replace(/[๐-๙]/g,c=>TH.indexOf(c)).replace(/[\s\/\-]+/g,'');
+const key=s=>s.replace(/\//g,'');
 let houses=[],zoneOf={},totals={A:0,B:0,C:0,D:0},voted=new Set(),results=null,picked=null,pending=null,active=-1,matches=[];
 function show(id,m){const e=$(id);e.textContent=m;e.classList.toggle('hide',!m)}
 function mk(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
@@ -125,7 +152,7 @@ function renderList(){
   const q=norm($('house').value);
   const ul=$('list');ul.textContent='';
   if(!q){ul.classList.add('hide');return}
-  matches=houses.filter(h=>h[1].includes(q)).slice(0,60);
+  matches=houses.filter(h=>key(h[1]).includes(q)).slice(0,60);
   active=-1;
   if(!matches.length){const li=mk('li','ไม่พบเลขที่บ้านนี้','dis');ul.appendChild(li)}
   matches.forEach((h,i)=>{
@@ -156,7 +183,7 @@ $('house').addEventListener('keydown',e=>{
 /* ---------- ส่งโหวต ---------- */
 $('form').addEventListener('submit',e=>{
   e.preventDefault();show('err','');
-  if(!picked){const v=norm($('house').value);picked=houses.find(h=>h[1]===v)||null}
+  if(!picked){const v=norm($('house').value);picked=houses.find(h=>key(h[1])===v)||null}
   if(!picked)return show('err','กรุณาเลือกเลขที่บ้านจากรายการ (พิมพ์ตัวเลขบางส่วนแล้วเลือก)');
   if(voted.has(picked[1]))return show('err','บ้านเลขที่นี้โหวตไปแล้ว');
   const name=$('name').value.trim().replace(/\s+/g,' ');
@@ -165,7 +192,7 @@ $('form').addEventListener('submit',e=>{
   if(!ch)return show('err','กรุณาเลือกความเห็น 1 ข้อ');
   pending={house:picked[1],zone:picked[0],name,choice:ch.value};
   $('cHouse').textContent=pending.house+' (โซน '+pending.zone+')';
-  $('cName').textContent=name;$('cChoice').textContent=LABEL[ch.value];
+  $('cName').textContent=name;$('cChoice').textContent=LABEL[ch.value];$('cChoice').className='pill '+({accept:'a',reject:'r',abstain:'b'})[ch.value];
   show('err2','');
   $('form').classList.add('hide');$('confirm').classList.remove('hide');
 });
@@ -177,7 +204,7 @@ $('ok').addEventListener('click',()=>{
     .then(r=>{
       b.disabled=false;
       if(r.ok){
-        setResults(r.results);
+        setResults(r.results);refreshFull();
         $('voteCard').classList.add('hide');
         $('dHouse').textContent=pending.house;
         $('doneCard').classList.remove('hide');
@@ -190,13 +217,33 @@ $('ok').addEventListener('click',()=>{
 });
 
 /* ---------- สรุปผล + บ้านที่โหวตแล้ว (ทุกคนดูได้) ---------- */
+let full=null,pw='';
 function setResults(r){results=r;voted=new Set(r.voted.map(v=>v[1]));renderSummary();renderChips()}
+function lockUI(b){
+  const d=mk('div',null,'lock');
+  d.appendChild(mk('div','🔒','ic'));
+  d.appendChild(mk('p','ผลคะแนนโหวตดูได้เฉพาะผู้ที่มีรหัสผ่าน'));
+  const i=mk('input');i.type='password';i.id='pw';i.placeholder='ใส่รหัสผ่าน';i.autocomplete='off';d.appendChild(i);
+  const e=mk('div',null,'err hide');e.id='pwErr';d.appendChild(e);
+  const bt=mk('button','ดูผลโหวต','btn');bt.type='button';d.appendChild(bt);
+  const go=()=>{
+    const v=i.value;if(!v)return;bt.disabled=true;e.classList.add('hide');
+    apiPost({action:'results',pw:v}).then(r=>{
+      bt.disabled=false;
+      if(r.ok){pw=v;full=r.results;renderSummary()}
+      else{e.textContent=r.msg||'รหัสผ่านไม่ถูกต้อง';e.classList.remove('hide')}
+    }).catch(()=>{bt.disabled=false;e.textContent='เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง';e.classList.remove('hide')});
+  };
+  bt.addEventListener('click',go);i.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();go()}});
+  b.appendChild(d);
+}
 function renderSummary(){
-  const r=results,n=r.voted.length,TOT=houses.length;
-  const pc=x=>n?Math.round(x*1000/n)/10:0;
+  const n=results.voted.length,TOT=houses.length;
   const b=$('sumBody');b.textContent='';
+  if(!full){lockUI(b);return}
+  const r=full,pc=x=>n?Math.round(x*1000/n)/10:0;
   b.appendChild(mk('p','โหวตแล้ว '+n+' / '+TOT+' หลัง ('+(Math.round(n*1000/TOT)/10)+'%)'));
-  [['accept','var(--ok)'],['reject','var(--no)'],['abstain','var(--abs)']].forEach(([k,c])=>{
+  [['accept','#5cc58a'],['reject','#ee7d72'],['abstain','#a9b2bf']].forEach(([k,c])=>{
     const w=mk('div',null,'bar'),t=mk('div',null,'t');
     t.appendChild(mk('span',LABEL[k]));t.appendChild(mk('b',r.counts[k]+' ('+pc(r.counts[k])+'%)'));
     const tr=mk('div',null,'tr'),f=mk('div',null,'f');f.style.width=pc(r.counts[k])+'%';f.style.background=c;tr.appendChild(f);
@@ -209,22 +256,116 @@ function renderSummary(){
     [z,q.accept,q.reject,q.abstain,(q.accept+q.reject+q.abstain)+'/'+totals[z]].forEach(x=>tr.appendChild(mk('td',x)));tb.appendChild(tr);
   });
   b.appendChild(tb);
+  const cl=mk('button','ปิดผล (ล็อกอีกครั้ง)','link');cl.type='button';cl.style.marginTop='10px';
+  cl.addEventListener('click',()=>{full=null;pw='';renderSummary()});
+  b.appendChild(cl);
 }
+function refreshFull(){if(!pw)return;apiPost({action:'results',pw}).then(r=>{if(r.ok){full=r.results;renderSummary()}}).catch(()=>{})}
+/* ---------- ผังโครงการ (สร้างจากภาพผัง) ---------- */
+const SEQ=(a,b)=>{const r=[],s=a<=b?1:-1;for(let i=a;;i+=s){r.push(i);if(i===b)break}return r};
+const BH=193,COLW=95,ROWY=[75,313,551,789,1027,1265];
+function blockSpecs(){
+  const B=[];
+  const add=(st,soi,x,y,w,o)=>B.push(Object.assign({st,soi,x,y:ROWY[y],w},o));
+  // ถนน A (บล็อกซ้าย มีแถวบ้านด้านข้างทางซ้าย)
+  [[6,0,1059,1052,1060,1071,1051,1040],[5,1,1001,994,1002,1013,993,982],[4,2,940,933,941,952,932,921],[3,3,878,871,879,890,870,859],[2,4,816,809,817,828,808,797]]
+    .forEach(([s,r,c1,c2,t1,t2,b1,b2])=>add('A',s,100,r,387,{col:{side:'L',ids:SEQ(c1,c2)},top:SEQ(t1,t2),bot:SEQ(b1,b2)}));
+  add('A',1,100,5,387,{top:SEQ(751,766),bot:SEQ(750,735),comm:1,flat:1});
+  // ถนน A (บล็อกขวา)
+  [[6,0,1072,1083,1039,1027],[5,1,1014,1026,981,968],[4,2,953,967,920,906],[3,3,891,905,858,844],[2,4,829,843,796,782]]
+    .forEach(([s,r,t1,t2,b1,b2])=>add('A',s,517,r,333,{top:SEQ(t1,t2),bot:SEQ(b1,b2)}));
+  add('A',1,517,5,333,{top:SEQ(767,781),bot:SEQ(734,720),comm:1,flat:1});
+  // ถนน B (แถวบ้านด้านข้างทางขวา)
+  [[10,2,558,551,550,544,536,543],[9,3,535,528,527,521,513,520],[8,4,512,505,504,498,490,497]]
+    .forEach(([s,r,t1,t2,c1,c2,b1,b2])=>add('B',s,916,r,361,{col:{side:'R',ids:SEQ(c1,c2)},top:SEQ(t1,t2),bot:SEQ(b1,b2)}));
+  add('B',7,916,5,361,{top:SEQ(489,479),bot:SEQ(478,462),comm:1,flat:1});
+  // ถนน C
+  [[10,2,360,366,359,350,367,376],[9,3,387,393,386,377,394,403],[8,4,414,420,413,404,421,430]]
+    .forEach(([s,r,c1,c2,t1,t2,b1,b2])=>add('C',s,1343,r,328,{col:{side:'L',ids:SEQ(c1,c2)},top:SEQ(t1,t2),bot:SEQ(b1,b2)}));
+  add('C',7,1343,5,328,{top:SEQ(445,431),bot:SEQ(461,446),comm:1,flat:1});
+  // ถนน D
+  [[10,2,64,78,63,50],[9,3,38,49,37,28],[8,4,20,27,19,13]]
+    .forEach(([s,r,t1,t2,b1,b2])=>add('D',s,1739,r,250,{top:SEQ(t1,t2),bot:SEQ(b1,b2)}));
+  add('D',7,1739,5,250,{top:SEQ(8,12),bot:SEQ(7,4),comm:1,flat:1});
+  return B;
+}
+
+const NS='http://www.w3.org/2000/svg',VBX=40,VBY=40,VBW=2010,VBH=1470;
+let cells=new Map(),scale=0.3,fitScale=0.3,hlKey=null;
+function se(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+function buildMap(){
+  const svg=$('svg');svg.textContent='';cells=new Map();
+  svg.setAttribute('viewBox',VBX+' '+VBY+' '+VBW+' '+VBH);
+  const draw=(n,x,y,w,hh,comm)=>{
+    const id='111/'+n,g=se('g',{});
+    const r=se('rect',{x:x,y:y,width:w,height:hh,rx:1.5,fill:comm?'#fff':'#e5e7eb',stroke:comm?'#2f6fe4':'#9aa3b2','stroke-width':comm?1.2:0.8});
+    const fs=Math.max(4,Math.min(12,w/(String(n).length*0.62),hh*0.5));
+    const t=se('text',{x:x+w/2,y:y+hh/2,'text-anchor':'middle','dominant-baseline':'central','font-size':fs,fill:comm?'#5b6a8a':'#5b6577','pointer-events':'none'},String(n));
+    g.appendChild(se('title',{},comm?id+' · อาคารพาณิชย์ (ไม่นับ)':id));g.appendChild(r);g.appendChild(t);svg.appendChild(g);
+    if(!comm)cells.set(id,{r,t});
+  };
+  const row=(ids,x,y,w,hh,flat,comm)=>{
+    const wt=ids.map((_,i)=>(!flat&&ids.length>2&&(i===0||i===ids.length-1))?1.5:1),sum=wt.reduce((a,b)=>a+b,0);
+    let cx=x;ids.forEach((n,i)=>{const cw=w*wt[i]/sum;draw(n,cx,y,cw,hh,comm);cx+=cw});
+  };
+  const colm=(ids,x,y,w,hh)=>{
+    const wt=ids.map((_,i)=>(ids.length>2&&(i===0||i===ids.length-1))?2.2:1),sum=wt.reduce((a,b)=>a+b,0);
+    let cy=y;ids.forEach((n,i)=>{const ch=hh*wt[i]/sum;draw(n,x,cy,w,ch,false);cy+=ch});
+  };
+  blockSpecs().forEach(k=>{
+    const cw=k.col?COLW:0,mx=k.x+(k.col&&k.col.side==='L'?cw:0),mw=k.w-cw,half=BH/2;
+    svg.appendChild(se('text',{x:k.x+2,y:k.y-9,'font-size':15,fill:'#1d2433'},'Soi '+k.soi+' · ทาวน์เฮ้า'));
+    row(k.top,mx,k.y,mw,half,k.flat,false);
+    row(k.bot,mx,k.y+half,mw,half,k.flat,!!k.comm);
+    if(k.col)colm(k.col.ids,k.col.side==='L'?k.x:k.x+k.w-cw,k.y,cw,BH);
+    if(k.comm)svg.appendChild(se('text',{x:k.x+2,y:k.y+BH+18,'font-size':15,fill:'#2f6fe4'},'อาคารพาณิชย์'));
+  });
+  [['A',78],['B',883],['C',1310],['D',1703]].forEach(([s,x])=>{
+    svg.appendChild(se('text',{x:x,y:1170,'font-size':20,'font-weight':700,fill:'#44506a',transform:'rotate(-90 '+x+' 1170)','text-anchor':'middle'},'STREET '+s));
+  });
+  fitMap();
+}
+function applyScale(){const s=$('svg');s.style.width=Math.round(VBW*scale)+'px';s.style.height=Math.round(VBH*scale)+'px'}
+function fitMap(){fitScale=Math.max(0.2,($('mapWrap').clientWidth-2)/VBW);scale=fitScale;applyScale()}
+function zoom(f){
+  const w=$('mapWrap'),cx=(w.scrollLeft+w.clientWidth/2)/scale,cy=(w.scrollTop+w.clientHeight/2)/scale;
+  scale=Math.min(2.2,Math.max(fitScale,scale*f));applyScale();
+  w.scrollLeft=cx*scale-w.clientWidth/2;w.scrollTop=cy*scale-w.clientHeight/2;
+}
+$('zin').onclick=()=>zoom(1.4);$('zout').onclick=()=>zoom(1/1.4);$('zfit').onclick=fitMap;
 function renderChips(){
-  const f=norm($('vfilter').value);
-  const list=results.voted.slice().sort((a,b)=>a[0]===b[0]?a[1].localeCompare(b[1],'en',{numeric:true}):a[0]<b[0]?-1:1).filter(v=>!f||v[1].includes(f));
-  $('votedN').textContent='('+results.voted.length+' หลัง)';
-  const c=$('chips');c.textContent='';
-  if(!list.length)c.appendChild(mk('span',results.voted.length?'ไม่พบเลขที่บ้านนี้':'ยังไม่มีบ้านที่โหวต','note'));
-  list.forEach(v=>{const s=mk('span',null,'chip');s.appendChild(mk('b',v[0]));s.appendChild(document.createTextNode(v[1]));c.appendChild(s)});
+  const f=norm($('vfilter').value),N=houses.length,n=results.voted.length;
+  const pct=(a,b)=>b?Math.round(a*1000/b)/10:0;
+  $('statBig').textContent=pct(n,N)+'%';
+  $('statSub').textContent='โหวตแล้ว '+n+' หลัง จากทั้งหมด '+N+' หลัง (ยังไม่โหวต '+(N-n)+' หลัง)';
+  const zs=$('zstats');zs.textContent='';
+  ['A','B','C','D'].forEach(z=>{
+    const t=houses.filter(h=>h[0]===z).length,v=results.voted.filter(x=>x[0]===z).length;
+    const d=mk('div',null,'zs');d.appendChild(mk('span','โซน '+z));d.appendChild(mk('b',pct(v,t)+'%'));d.appendChild(mk('span',v+' / '+t+' หลัง'));zs.appendChild(d);
+  });
+  let first=null;
+  cells.forEach((c,id)=>{
+    const v=voted.has(id),hl=f&&norm(id).includes(f);
+    c.r.setAttribute('fill',v?'#4cae7a':'#e5e7eb');c.t.setAttribute('fill',v?'#fff':'#5b6577');
+    c.r.setAttribute('stroke',hl?'#f0a020':(v?'#2f8a5b':'#9aa3b2'));c.r.setAttribute('stroke-width',hl?4:0.8);
+    if(hl&&!first)first=c;
+    c.r.parentNode.firstChild.textContent=id+(v?' · โหวตแล้ว':' · ยังไม่โหวต');
+  });
+  if(first&&f!==hlKey){
+    hlKey=f;if(scale<0.9)zoom(0.9/scale);
+    const w=$('mapWrap'),bx=+first.r.getAttribute('x')+ +first.r.getAttribute('width')/2-VBX,by=+first.r.getAttribute('y')+ +first.r.getAttribute('height')/2-VBY;
+    w.scrollLeft=bx*scale-w.clientWidth/2;w.scrollTop=by*scale-w.clientHeight/2;
+  }
+  if(!f)hlKey=null;
 }
 $('vfilter').addEventListener('input',()=>results&&renderChips());
-function loadResults(){apiGet('results').then(setResults).catch(()=>{})}
+function loadResults(){apiGet('public').then(r=>{setResults(r);refreshFull()}).catch(()=>{})}
 $('refresh').addEventListener('click',loadResults);
 
 apiGet('init').then(d=>{
   houses=d.houses;totals=d.totals;houses.forEach(h=>zoneOf[h[1]]=h[0]);
   $('house').disabled=false;$('next').disabled=false;$('next').textContent='ตรวจสอบและส่งโหวต';
+  buildMap();
   setResults(d.results);
 }).catch(()=>{$('next').textContent='โหลดไม่สำเร็จ กรุณารีเฟรชหน้า'});
 </script>
